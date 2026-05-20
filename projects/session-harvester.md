@@ -5,6 +5,8 @@ status: active
 created: 2026-05-06
 updated: 2026-05-06
 owners: [juno, vulcan]
+goal_refs: [kingdom-memory-spine]
+conversation_refs: []
 tags: [sessions, harvester, scrubber, walker, archive, findings, aegis, vesta]
 relates-to:
   - session-indexer
