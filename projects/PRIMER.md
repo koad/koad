@@ -10,12 +10,24 @@ and rendered as keystone nodes in the atlas.
 
 ## Shape
 
-- **One file per project.** Slug-named, primer-shaped.
+- **One folder per project.** Slug-named. `<slug>/` contains the context bubble.
 - **Markdown + frontmatter.** Same conventions as other kingdom docs.
-- **Curated, not crawled.** The walker (eventually) *suggests* candidates
-  by clustering session-touched files; koad authors the primer.
-- **Cross-referenced.** `relates-to:` between projects, `relates-to:` from
-  briefs/specs/sessions to projects.
+- **Curated, not crawled.** Janus surfaces candidates from the prompt archive; koad promotes them.
+- **Atlas-referenced.** Context files use `[[entity:x]]`, `[[brief:x]]`, `[[spec:x]]`, `[[session:x]]` to link live kingdom nodes without duplicating content.
+
+## Folder shape
+
+```
+<slug>/
+  README.md     ← one-para: what + why + current state
+  context.md    ← full bubble; atlas refs throughout
+  status.md     ← frontmatter only (see below)
+  signals/      ← prompt extracts Janus writes as loops open/close
+  sessions.md   ← index of sessions that touched this
+  outcomes/     ← landed deliverables
+```
+
+Janus maintains and evolves this schema as she uses it. Additional subfolders and fields are hers to add.
 
 ## Status conventions
 
@@ -57,13 +69,9 @@ Each primer answers, in order:
 
 ## How this gets populated
 
-**Phase 1 (now)** — manual. koad and Juno seed the registry with the
-projects already in flight. Curated.
+**Phase 1** — manual seed. koad and Juno convert existing singleton markdowns to folders. Curated.
 
-**Phase 2** — the proposer / walker scans session transcripts and
-surfaces *candidate clusters* (files frequently touched together,
-recurring topics in conversation). It produces SUGGESTIONS, never
-auto-authors a project file. `juno projects suggest` is the command shape.
+**Phase 2** — Janus scans the prompt archive, derives project candidates from open/closed loop signals, creates context bubble folders. She writes `signals/` and drafts `README.md`; koad promotes to `active`.
 
 **Phase 3** — the daemon indexer projects this folder as a `Projects`
 collection. Atlas renders projects as keystone nodes (gravitational hubs

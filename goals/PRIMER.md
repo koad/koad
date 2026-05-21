@@ -4,9 +4,22 @@
 
 ## Shape
 
-- One markdown file per goal, slug-named.
+- One folder per goal, slug-named. `<slug>/` is the context bubble.
 - Frontmatter is the indexable contract for daemon and throne.
-- Bodies stay human: what true looks like, why it matters, current gap, projects, next moves, references.
+- Context files use atlas refs (`[[entity:x]]`, `[[project:x]]`, `[[brief:x]]`) to link live kingdom nodes.
+
+## Folder shape
+
+```
+<slug>/
+  README.md     ← desired state + why
+  context.md    ← vision, constraints, north star; atlas refs throughout
+  status.md     ← frontmatter only (see below)
+  projects.md   ← child project index
+  signals/      ← prompt extracts Janus writes as this goal surfaces
+```
+
+Janus maintains and evolves this schema as she uses it.
 
 ## Status conventions
 
